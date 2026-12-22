@@ -1,0 +1,12 @@
+# requirements.txt
+# Kaam: backend ki saari Python libraries ki list.
+# Kahan use: backend/Dockerfile me "pip install -r requirements.txt" se install hoti hain.
+# (Local .venv me bhi isse install kar sakte ho: pip install -r requirements.txt)
+
+fastapi==0.168.1          # web API framework (routes: /api/builds ...)
+uvicorn[standard]==0.58.0 # server jo FastAPI app ko chalata hai
+pydantic==2.14.4          # data models (core/schema.py)
+python-dotenv==1.2.4      # .env file se GROQ_API_KEY padhta hai
+GitPython==3.2.1          # GitHub repo clone karta hai (inspector.py)
+httpx==0.29.0             # Groq API ko request bhejta hai (generator.py)
+sse-starlette==4.0.1      # live logs stream (SSE) bhejta hai (app.py)

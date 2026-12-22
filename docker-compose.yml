@@ -1,0 +1,33 @@
+# docker-compose.yml
+# Kaam: backend + frontend dono containers ko EK command se chalana:
+#     docker compose up --build -d
+# Local:  http://localhost:3000
+# VPS:    http://<server-ip>   (root folder me ".env" file banao: FRONTEND_PORT=80)
+
+services:
+  backend:
+    build: ./backend
+    container_name: dockerforge_backend
+    ports:
+      # Sirf isi machine se khulega. Bahar ke log nginx (frontend) ke raaste hi aayenge,
+      # isliye rate limit ko koi bypass nahi kar sakta.
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - ./backend/.env            # GROQ_API_KEY, PUBLIC_HOST, PREVIEW_* yahan se aate hain
+    environment:
+      DOCKERFORGE_WORK_DIR: /work
+    volumes:
+      - ./backend/tmp:/work       # clone hue repos host ke backend/tmp me dikhenge
+      # Host ka Docker engine backend ko do -> backend user repos ke containers bana sake
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: dockerforge_frontend
+    ports:
+      # Host ka port -> nginx (80). Default 3000; VPS pe root .env me FRONTEND_PORT=80 do.
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

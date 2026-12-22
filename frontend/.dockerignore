@@ -1,0 +1,10 @@
+# frontend/.dockerignore
+# Kaam: ye cheezein Docker image me copy NAHI hongi.
+# node_modules -> Mac wale; container khud "npm ci" se Linux wale install karega
+node_modules
+dist
+.git
+*.log
+.env
+.env.*
+.DS_Store

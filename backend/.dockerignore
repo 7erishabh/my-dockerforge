@@ -1,0 +1,11 @@
+# backend/.dockerignore
+# Kaam: ye files Docker image me copy NAHI hongi.
+# .env -> API key image me band na ho (compose alag se env deta hai)
+# .venv -> Mac ka Python env, Linux container me bekaar
+.env
+.venv
+__pycache__
+*.pyc
+tmp/*
+!tmp/.gitkeep
+.DS_Store

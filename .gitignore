@@ -1,0 +1,27 @@
+# .gitignore (root)
+# Kaam: ye files GitHub pe NAHI jaayengi (Phase 3 me kaam aayegi).
+
+# Secrets — API key kabhi GitHub pe nahi
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Clone hue repos
+backend/tmp/*
+!backend/tmp/.gitkeep
+
+# Node
+node_modules/
+dist/
+
+# Mac / editor
+.DS_Store
+.claude/
+
+# Editor
+.vscode/
