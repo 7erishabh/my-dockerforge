@@ -1,0 +1,11 @@
+# Caddyfile
+# Kaam: Caddy web server ki settings (sirf VPS pe chalta hai, local Mac pe nahi).
+# Caddy Let's Encrypt se FREE HTTPS certificate khud leta hai aur khud renew karta hai.
+# {$DOMAIN} = root .env ki DOMAIN value (jaise dockerforge-rishabh....cloudapp.azure.com).
+#
+# Raasta:  Browser --HTTPS(443)--> Caddy --> frontend (nginx) --> backend
+# Port 80 pe aane wale logon ko Caddy apne aap https:// pe bhej deta hai.
+
+{$DOMAIN} {
+	reverse_proxy frontend:80
+}

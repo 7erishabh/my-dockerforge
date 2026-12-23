@@ -1,8 +1,8 @@
 # docker-compose.yml
 # Kaam: backend + frontend dono containers ko EK command se chalana:
 #     docker compose up --build -d
-# Local:  http://localhost:3000
-# VPS:    http://<server-ip>   (root folder me ".env" file banao: FRONTEND_PORT=80)
+# Local:  http://localhost:3000   (Caddy nahi chalta)
+# VPS:    https://<DOMAIN>        (root ".env" me COMPOSE_PROFILES=https -> Caddy bhi chalega)
 
 services:
   backend:
@@ -26,8 +26,32 @@ services:
     build: ./frontend
     container_name: dockerforge_frontend
     ports:
-      # Host ka port -> nginx (80). Default 3000; VPS pe root .env me FRONTEND_PORT=80 do.
+      # Host ka port -> nginx (80). Default 3000.
+      # VPS pe FRONTEND_PORT=127.0.0.1:3000 do: bahar se sirf Caddy (HTTPS) ke raaste aana hoga.
       - "${FRONTEND_PORT:-3000}:80"
     depends_on:
       - backend
     restart: unless-stopped
+
+  # HTTPS wala darwaza. "profiles" ki wajah se sirf tab chalta hai jab
+  # COMPOSE_PROFILES=https ho (VPS pe). Local Mac pe ye chalega hi nahi.
+  caddy:
+    image: caddy:2
+    container_name: dockerforge_caddy
+    profiles: ["https"]
+    ports:
+      - "80:80"                   # HTTP -> Caddy ise https pe bhej deta hai
+      - "443:443"                 # HTTPS
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data          # certificate yahan save hota hai (restart pe dobara na lena pade)
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

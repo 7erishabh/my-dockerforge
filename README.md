@@ -23,13 +23,21 @@ The backend runs `docker build` and `docker run`, so it needs a real Docker engi
 2. `cp backend/.env.example backend/.env` and set these values:
    ```
    GROQ_API_KEY=...
-   PUBLIC_HOST=<server public IP>
+   PUBLIC_HOST=<your domain>
    PREVIEW_BIND=0.0.0.0
    PREVIEW_PORTS=20000-20049
    ```
-3. `echo "FRONTEND_PORT=80" > .env`
-4. Open these ports in the firewall: `80` and `20000-20049`.
-5. `docker compose up --build -d` and open `http://<server IP>`.
+3. Point a domain at the server's IP, then create a root `.env` file:
+   ```
+   DOMAIN=<your domain>
+   COMPOSE_PROFILES=https
+   FRONTEND_PORT=127.0.0.1:3000
+   ```
+   This also starts Caddy, which gets a free HTTPS certificate from Let's Encrypt.
+4. Open these ports in the firewall: `80`, `443` and `20000-20049`.
+5. `docker compose up --build -d` and open `https://<your domain>`.
+
+Preview links stay on plain HTTP (`http://<your domain>:200xx`).
 
 ## Safety limits
 
